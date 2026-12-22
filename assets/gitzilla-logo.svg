@@ -1,0 +1,13 @@
+<svg width="640" height="160" viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="badgeGradient" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FE09A"/>
+      <stop offset="1" stop-color="#239A66"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="20" width="92" height="92" rx="24" fill="url(#badgeGradient)"/>
+  <rect x="32" y="34" width="64" height="64" rx="16" fill="#11251C"/>
+  <text x="64" y="76" text-anchor="middle" fill="#FFFDF5" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" font-weight="700" letter-spacing="-1.4">GZ</text>
+  <text x="138" y="68" fill="#17352A" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-style="italic" font-weight="700" letter-spacing="0.4">GitZilla</text>
+  <text x="140" y="96" fill="#2E7A54" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2.2">GIT TO FTP DEPLOYMENT STUDIO</text>
+</svg>

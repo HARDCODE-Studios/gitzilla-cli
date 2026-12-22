@@ -1,0 +1,14 @@
+﻿dist/
+gitzilla.config.json
+FileZilla.xml
+*.zip
+*.tmp
+*.tmp.*
+*.log
+trace.txt
+Thumbs.db
+Desktop.ini
+
+graphify-out/
+.serena/
+.cursor/
