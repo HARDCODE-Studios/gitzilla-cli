@@ -2,6 +2,8 @@
 
 # GitZilla
 
+[![Windows CI](https://github.com/HARDCODE-Studios/gitzilla-cli/actions/workflows/windows-ci.yml/badge.svg)](https://github.com/HARDCODE-Studios/gitzilla-cli/actions/workflows/windows-ci.yml)
+
 Windows Git-to-FTP/SFTP deploy helper. The CLI uploads only the files Git says changed.
 
 GitZilla is published by Hardcode Studios and released under the MIT License.
@@ -553,6 +555,18 @@ gitzilla install-hook -Project example-project
 - If some generated files are ignored by Git, add them with `extraDeployPaths` so GitZilla includes them
 - If your host supports SFTP, prefer that over plain FTP
 
+## Testing
+
+Run the same offline Windows smoke checks used by GitHub Actions:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\smoke.ps1
+```
+
+The checks use a disposable Git repository, a synthetic configuration and dry runs.
+They cover script parsing, CLI help, staged/HEAD/range previews, nested paths,
+excluded environment files, password redaction and the remote-delete guard.
+They do not require WinSCP, server credentials or a live deployment.
 ## License
 
 GitZilla is open source under the MIT License. See `LICENSE`.
