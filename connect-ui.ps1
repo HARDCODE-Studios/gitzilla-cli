@@ -6,12 +6,19 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# The compiled PS2EXE host does not populate PSScriptRoot.
+$script:GitZillaRoot = if ($PSScriptRoot) {
+    $PSScriptRoot
+} else {
+    Split-Path -Parent ([System.Reflection.Assembly]::GetEntryAssembly().Location)
+}
+if (-not $script:GitZillaRoot) { throw 'Unable to locate the GitZilla application directory.' }
 
 if (-not $ConfigPath) {
-    $ConfigPath = Join-Path $PSScriptRoot 'gitzilla.config.json'
+    $ConfigPath = Join-Path $script:GitZillaRoot 'gitzilla.config.json'
 }
 
-$script:uiCrashLogPath = Join-Path $PSScriptRoot 'ui-crash.log'
+$script:uiCrashLogPath = Join-Path $script:GitZillaRoot 'ui-crash.log'
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -666,8 +673,8 @@ function Get-AdvancedToggleText {
 
 function Get-HardcodeLogoPath {
     $candidates = @(
-        (Join-Path (Join-Path $PSScriptRoot 'assets') 'hardcode-studios-logo.png'),
-        (Join-Path (Join-Path $PSScriptRoot 'assets') 'hardcode-logo.png')
+        (Join-Path (Join-Path $script:GitZillaRoot 'assets') 'hardcode-studios-logo.png'),
+        (Join-Path (Join-Path $script:GitZillaRoot 'assets') 'hardcode-logo.png')
     )
 
     foreach ($candidate in $candidates) {
@@ -683,7 +690,7 @@ function Get-GitZillaAssetPath {
     param([string[]]$Names)
 
     foreach ($name in $Names) {
-        $candidate = Join-Path (Join-Path $PSScriptRoot 'assets') $name
+        $candidate = Join-Path (Join-Path $script:GitZillaRoot 'assets') $name
         if (Test-Path -LiteralPath $candidate) {
             return $candidate
         }
@@ -2758,7 +2765,7 @@ $invokeConnect = {
 
     $args += @('-AllowRemoteDeletes', $allowRemoteDeletesCheck.Checked.ToString().ToLowerInvariant())
 
-    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $PSScriptRoot 'connect.ps1') -Arguments $args -LogTextBox $logText
+    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $script:GitZillaRoot 'connect.ps1') -Arguments $args -LogTextBox $logText
     if ($exitCode -eq 0) {
         Append-Log -TextBox $logText -Message 'GitZilla saved this repo successfully.'
         $statusLabel.Text = 'Repo setup saved.'
@@ -2839,7 +2846,7 @@ $invokeManualConnect = {
         $args += '-ClearExtraDeployPaths'
     }
 
-    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $PSScriptRoot 'init-project.ps1') -Arguments $args -LogTextBox $logText
+    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $script:GitZillaRoot 'init-project.ps1') -Arguments $args -LogTextBox $logText
     if ($exitCode -eq 0) {
         Append-Log -TextBox $logText -Message 'Manual FTP saved and this repo is ready for explicit deploys.'
         $statusLabel.Text = 'Repo connected with custom FTP credentials.'
@@ -2969,7 +2976,7 @@ $invokeDeploy = {
         Append-Log -TextBox $logText -Message ('Deploying staged files for project "{0}"...' -f $projectInfo.ProjectKey)
     }
 
-    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $PSScriptRoot 'deploy.ps1') -Arguments $args -LogTextBox $logText
+    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $script:GitZillaRoot 'deploy.ps1') -Arguments $args -LogTextBox $logText
     if ($exitCode -eq 0) {
         if ($IsDryRun) {
             $statusLabel.Text = 'Dry run complete. Review the planned upload in the log.'
@@ -3062,7 +3069,7 @@ $importButton.Add_Click({
         '-OutputPath', $ConfigPath
     )
 
-    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $PSScriptRoot 'import-filezilla.ps1') -Arguments $args -LogTextBox $logText
+    $exitCode = Invoke-GitZillaScript -ScriptPath (Join-Path $script:GitZillaRoot 'import-filezilla.ps1') -Arguments $args -LogTextBox $logText
     if ($exitCode -eq 0) {
         & $refreshProjects
         Append-Log -TextBox $logText -Message 'Import complete.'

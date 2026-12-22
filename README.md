@@ -1,3 +1,5 @@
+<img src="assets/gitzilla-header-icon.png" alt="GitZilla logo" width="180">
+
 # GitZilla
 
 Windows Git-to-FTP/SFTP deploy helper. The CLI uploads only the files Git says changed.
@@ -21,7 +23,7 @@ gitzilla ui
 
 With no command, GitZilla opens the desktop UI.
 
-For the public Windows download, use the release zip built in `dist\`.
+**[Download the latest Windows release](https://github.com/HARDCODE-Studios/gitzilla-cli/releases/latest).** Extract the ZIP and launch `GitZilla.exe`. [WinSCP](https://winscp.net/eng/download.php) must be installed separately; Git and Windows PowerShell are also required. GitZilla is unsigned, so Windows may display a publisher warning.
 
 ## Files
 

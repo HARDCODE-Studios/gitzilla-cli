@@ -40,6 +40,7 @@ function Copy-RequiredFiles {
     $files = @(
         'GitZilla.cmd',
         'connect.ps1',
+        'connect-ui.ps1',
         'deploy.ps1',
         'remote.ps1',
         'gitzilla.ps1',
@@ -66,6 +67,8 @@ function Copy-RequiredFiles {
         'gitzilla-favicon.png',
         'gitzilla-favicon-32.png',
         'gitzilla-title-text.png',
+        'gitzilla-header-icon.png',
+        'gitzilla-text-source.png',
         'gitzilla-logo.svg',
         'gitzilla-favicon.svg'
     )

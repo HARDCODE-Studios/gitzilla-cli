@@ -13,19 +13,19 @@
 - Run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\build-exe.ps1" -Version 1.0.0 -Zip
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\build-exe.ps1" -Version 1.0.0 -Zip -BundleWinScp:$false
 ```
 
 - Confirm the zip exists at `dist\GitZilla-1.0.0.zip`
 - Extract the zip once and smoke-test `GitZilla.exe`
-- Confirm bundled `tools\WinSCP\WinSCP.com` exists in the package
+- Confirm the README and release notes document the separate WinSCP requirement
 - Confirm no personal config or credentials are included
 
 ## GitHub Release
 
 - Create a new public GitHub repository or push to an existing one
 - Add repository description:
-  `Portable Windows Git-to-FTP deploy helper with bundled WinSCP support`
+  `Portable Windows Git-to-FTP/SFTP deploy helper`
 - Add topics:
   `windows`, `ftp`, `sftp`, `git`, `deployment`, `powershell`, `winscp`, `filezilla`
 - Upload `dist\GitZilla-1.0.0.zip` as the release asset

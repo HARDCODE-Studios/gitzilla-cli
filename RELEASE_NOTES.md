@@ -7,8 +7,8 @@ First public production release of GitZilla by Hardcode Studios.
 Highlights:
 
 - Portable Windows release with `GitZilla.exe`
-- Bundled WinSCP support for FTP and SFTP transfers
-- Automatic fallback to installed WinSCP if a bundled copy is not available
+- FTP and SFTP support using a separately installed WinSCP
+- Automatic discovery of an installed WinSCP copy
 - Repo-to-FTP connection UI for matching projects and saved credentials
 - Incremental deploy flow based on staged files, latest commit, or commit range
 - FileZilla import support for reusing existing server entries
@@ -17,6 +17,6 @@ Highlights:
 
 Packaging notes:
 
-- The public zip includes the GitZilla launcher, runtime scripts, required assets, and a bundled WinSCP copy
+- The public zip includes the GitZilla launcher, runtime scripts, required assets, and example configuration
 - Live user config is not included in the release package
 - Support contact: `info@hardcode-studios.com`
