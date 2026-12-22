@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible GitZilla problem
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use a synthetic example and a dry run where possible.
+        Do not include credentials, private keys, real connection details or customer data.
+        Security vulnerabilities should be reported privately as described in SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: GitZilla version or commit
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows / PowerShell version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal command and sanitized test setup.
+      placeholder: "gitzilla deploy staged -DryRun"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output (optional)
+      description: Remove actual server details and any credentials before posting.
+      render: text

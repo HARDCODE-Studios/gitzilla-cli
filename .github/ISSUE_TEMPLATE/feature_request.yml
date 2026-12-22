@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a focused improvement to GitZilla
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What deployment workflow or problem would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed behavior
+      description: Describe the command or user experience you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)

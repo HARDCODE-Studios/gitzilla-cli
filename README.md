@@ -542,9 +542,9 @@ gitzilla install-hook -Project example-project
 
 ## Notes
 
-- Deleted files in Git are removed remotely, then folders left empty are removed
+- Deleted files are skipped by default. Use a dry run first; opt in to remote deletion only when you intend to mirror removed files and folders.
 - `gitzilla remote delete` removes a file or a folder, including an empty folder
-- Renamed files are handled as delete old path + upload new path
+- Renamed files upload the new path. Removing the old remote path requires opting in to remote deletion.
 - Remote folders are created before uploads
 - The script preserves your project structure under `remotePath`
 
@@ -554,6 +554,10 @@ gitzilla install-hook -Project example-project
 - Build steps stay in your project workflow; if your site needs compiled assets, generate them before deploying
 - If some generated files are ignored by Git, add them with `extraDeployPaths` so GitZilla includes them
 - If your host supports SFTP, prefer that over plain FTP
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and testing, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
 ## Testing
 
@@ -567,6 +571,7 @@ The checks use a disposable Git repository, a synthetic configuration and dry ru
 They cover script parsing, CLI help, staged/HEAD/range previews, nested paths,
 excluded environment files, password redaction and the remote-delete guard.
 They do not require WinSCP, server credentials or a live deployment.
+
 ## License
 
 GitZilla is open source under the MIT License. See `LICENSE`.
